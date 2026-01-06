@@ -14,9 +14,11 @@ namespace ExpenseTracker_Core
         public ExpenseManager()
         {
             Expense pre = new Expense(100, "Work", DateTime.Now);
+            Expense pre2 = new Expense(600, "Work", DateTime.Now);
             Expense pre1 = new Expense(300, "office supply", DateTime.Now);
             Expenses.Add(pre);
             Expenses.Add(pre1);
+            Expenses.Add(pre2);
 
         }
         public void AddExpense(decimal amount, string category, DateTime date)
@@ -45,5 +47,19 @@ namespace ExpenseTracker_Core
         }
 
       
+        public List<Expense> ByCategory(string cat)
+        {
+
+            List<Expense> catgorized = Expenses.Where(m => m.Category == cat).ToList();
+            return catgorized;
+            
+            
+                
+
+
+        }
+
+
+
     }
 }

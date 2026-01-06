@@ -14,10 +14,10 @@ namespace ExpenseTrackerr_Core
                 Console.WriteLine("2. List Expenses");
                 
                 Console.WriteLine("3. Show Total expenses");
+
                 
                 Console.WriteLine("4. Exit");
-
-
+                Console.WriteLine("5. Search by category");
 
                 string Choice = Console.ReadLine();
                 int e;
@@ -78,7 +78,34 @@ namespace ExpenseTrackerr_Core
                         case 3:
                             Manager.CaculateTotal();
                             break;
-                    
+
+                    case 5:
+                        Console.WriteLine("Enter the Category");
+                        string cat = Console.ReadLine();
+
+
+                        List<Expense> Catgoryexpense = Manager.ByCategory(cat);
+                        if (!Catgoryexpense.Any())
+                        {
+                            Console.WriteLine("----------------------");
+                            Console.WriteLine("No such Expenses Found");
+                            Console.WriteLine("-----------------------");
+                        }
+                        else
+                        {
+                            foreach (Expense m in Catgoryexpense)
+                            {
+                                Console.WriteLine("--------------------");
+                                Console.WriteLine($"Amount = {m.Amount}");
+                                Console.WriteLine($"Category = {m.Category}");
+                                Console.WriteLine($"Date = {m.Date}");
+                                Console.WriteLine("--------------------");
+                            }
+                        }
+
+
+
+                        break;
                         default:
                             Console.WriteLine("error");
                             break;
