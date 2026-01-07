@@ -53,5 +53,13 @@ namespace ExpenseTracker_Core
             return Expenses.OrderByDescending(m => m.Amount).ToList();
         }
 
+        public decimal TotalForCategory(string cate)
+        {
+            return Expenses.Where(m => m.Category == cate).Sum(m => m.Amount);
+
+        }
+
+
+
     }
 }

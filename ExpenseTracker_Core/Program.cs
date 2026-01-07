@@ -16,9 +16,12 @@ namespace ExpenseTrackerr_Core
                 Console.WriteLine("3. Show Total expenses");
 
                 
-                Console.WriteLine("4. Exit");
+                
                 Console.WriteLine("5. Search by category");
                 Console.WriteLine("6. Expense By Higher to Low Order");
+                Console.WriteLine("7. Total For Catgory");
+
+                Console.WriteLine("8. Exit");
 
                 string Choice = Console.ReadLine();
                 int e;
@@ -72,7 +75,7 @@ namespace ExpenseTrackerr_Core
 
                         
 
-                        case 4:
+                        case 8:
 
                             Console.WriteLine("Exited Gooodbyyee");
                             return;
@@ -124,6 +127,22 @@ namespace ExpenseTrackerr_Core
                         }
 
 
+
+
+                        break;
+
+
+                    case 7:
+                        Console.WriteLine("Enter The Category to Total");
+                        string j = Console.ReadLine();
+                        decimal totalforcat = Manager.TotalForCategory(j);
+                        Console.WriteLine($"Total of category {j}");
+                        Console.WriteLine($" === ==  ==== === === == = == = = == =  {totalforcat}");
+                        break;
+                    case 4:
+
+
+                        
 
 
                         break;
