@@ -33,33 +33,25 @@ namespace ExpenseTracker_Core
         {
             return Expenses;
         }
-
-        public void CaculateTotal()
-        {
-            decimal Total = 0;
-            foreach (Expense m in Expenses)
-            {
-                Total = Total + m.Amount;
-            }
-            Console.WriteLine($"------------------------- ");
-            Console.WriteLine($"Total calculation {Total} ");
-            Console.WriteLine($"------------------------- ");
-        }
-
       
         public List<Expense> ByCategory(string cat)
         {
 
             List<Expense> catgorized = Expenses.Where(m => m.Category == cat).ToList();
             return catgorized;
-            
-            
-                
-
 
         }
 
 
+        public decimal CaculateTotal()
+        {
+            return Expenses.Sum(m => m.Amount);
+        }
+
+        public List<Expense> OrderByDes()
+        {
+            return Expenses.OrderByDescending(m => m.Amount).ToList();
+        }
 
     }
 }

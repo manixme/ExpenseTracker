@@ -18,6 +18,7 @@ namespace ExpenseTrackerr_Core
                 
                 Console.WriteLine("4. Exit");
                 Console.WriteLine("5. Search by category");
+                Console.WriteLine("6. Expense By Higher to Low Order");
 
                 string Choice = Console.ReadLine();
                 int e;
@@ -76,8 +77,11 @@ namespace ExpenseTrackerr_Core
                             Console.WriteLine("Exited Gooodbyyee");
                             return;
                         case 3:
-                            Manager.CaculateTotal();
-                            break;
+                            decimal total = Manager.CaculateTotal();
+                        Console.WriteLine($"------------------------- ");
+                        Console.WriteLine($"Total calculation {total} ");
+                        Console.WriteLine($"------------------------- ");
+                        break;
 
                     case 5:
                         Console.WriteLine("Enter the Category");
@@ -102,6 +106,23 @@ namespace ExpenseTrackerr_Core
                                 Console.WriteLine("--------------------");
                             }
                         }
+
+                    
+
+
+                        break;
+
+                    case 6:
+                        List<Expense> order = Manager.OrderByDes();
+                    foreach(Expense m in order)
+                        {
+                            Console.WriteLine("--------------------");
+                            Console.WriteLine($"Amount = {m.Amount}");
+                            Console.WriteLine($"Category = {m.Category}");
+                            Console.WriteLine($"Date = {m.Date}");
+                            Console.WriteLine("--------------------");
+                        }
+
 
 
 
