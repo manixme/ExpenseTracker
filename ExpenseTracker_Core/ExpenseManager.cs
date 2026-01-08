@@ -59,6 +59,25 @@ namespace ExpenseTracker_Core
 
         }
 
+       public bool DeleteExpense(int index)
+        {
+            if (index < 0 || index >= Expenses.Count)
+            {
+                return false;
+            }
+            else
+            {
+                Expenses.RemoveAt(index);
+                return true;
+            }
+
+
+        }
+
+
+
+
+       
 
 
     }

@@ -7,21 +7,26 @@ namespace ExpenseTrackerr_Core
         static void Main(string[] args)
         {
             ExpenseManager Manager = new ExpenseManager();
+
             while (true)
             {
+                Console.ForegroundColor = ConsoleColor.Green;
                 Console.WriteLine("welcome to Expense Manager");
+                Console.ResetColor();
+                Console.ForegroundColor = ConsoleColor.Cyan;
                 Console.WriteLine("1. Add Expenses");
                 Console.WriteLine("2. List Expenses");
                 
                 Console.WriteLine("3. Show Total expenses");
 
-                
+                Console.WriteLine("4  Delete Expense");
                 
                 Console.WriteLine("5. Search by category");
                 Console.WriteLine("6. Expense By Higher to Low Order");
                 Console.WriteLine("7. Total For Catgory");
 
                 Console.WriteLine("8. Exit");
+                Console.ResetColor();
 
                 string Choice = Console.ReadLine();
                 int e;
@@ -29,7 +34,9 @@ namespace ExpenseTrackerr_Core
 
                 if(i == false)
                 {
-                    Console.WriteLine("Pls Enter a number");
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("Error: Invalid input");
+                    Console.ResetColor();
                     continue;
 
                 }
@@ -48,7 +55,9 @@ namespace ExpenseTrackerr_Core
                             bool jj = decimal.TryParse(InputAmount, out Amount);
                             if(jj == false)
                             {
-                            Console.WriteLine("Pls Enter a number");
+                            Console.ForegroundColor = ConsoleColor.Red;
+                            Console.WriteLine("Error: Invalid input");
+                            Console.ResetColor();
                             break;
                             }
 
@@ -140,12 +149,39 @@ namespace ExpenseTrackerr_Core
                         Console.WriteLine($" === ==  ==== === === == = == = = == =  {totalforcat}");
                         break;
                     case 4:
+                        List<Expense> jog = Manager.ListExpenses();
+                        int index = 1;
+                        foreach (Expense m in jog)
+                        {
+                            Console.WriteLine($"{index}. {m.Category} Amount = {m.Amount} Date ===== {m.Date}");
+                            index = index + 1;
+                        }
+                        Console.WriteLine("Enter Index to delete");
+                        string inputdelete = Console.ReadLine();
+                        int delete;
+                        bool val = int.TryParse(inputdelete , out delete);
+                        if (val == false)
+                        {
+                            Console.ForegroundColor = ConsoleColor.Red;
+                            Console.WriteLine("Error: Invalid input");
+                            Console.ResetColor();
+                            break;
+                        }
+
+                        int actualIndex = delete - 1;
+                        bool result = Manager.DeleteExpense(actualIndex);
+
+                        if (result)
+                        {
+                            Console.WriteLine("Expense Deleted");
+                        }
+                        else
+                        {
+                            Console.WriteLine("No expenses Found eroor");
+                        }
 
 
-                        
-
-
-                        break;
+                            break;
                         default:
                             Console.WriteLine("error");
                             break;
