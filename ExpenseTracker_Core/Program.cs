@@ -85,8 +85,9 @@ namespace ExpenseTrackerr_Core
                         
 
                         case 8:
+                        Manager.SaveToFile();
 
-                            Console.WriteLine("Exited Gooodbyyee");
+                            Console.WriteLine(" Data saved And Exited Gooodbyyee");
                             return;
                         case 3:
                             decimal total = Manager.CaculateTotal();

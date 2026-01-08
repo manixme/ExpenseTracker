@@ -74,11 +74,50 @@ namespace ExpenseTracker_Core
 
         }
 
+        public void LoadFromFile()
+        {
+            if (!File.Exists("Expenses.txt"))
+                return;
 
+            string[] lines = File.ReadAllLines("Expenses.txt");
+
+            Expenses.Clear();
+
+            foreach (string line in lines)
+            {
+                string[] parts = line.Split('|');
+
+                decimal amount = decimal.Parse(parts[0]);
+                string category = parts[1];
+                DateTime date = DateTime.Parse(parts[2]);
+
+                Expenses.Add(new Expense(amount, category, date));
+            }
+        }
+
+            public void SaveToFile()
+        {
+            List<string> lines = new List<string>();
+
+            foreach(Expense e in Expenses)
+            {
+                string line = $"{e.Amount}| {e.Category} | {e.Date}";
+                lines.Add(line);
+            }
+            File.WriteAllLines("expense.txt", lines);
+        }
+
+
+
+
+
+
+
+        }
 
 
        
 
 
     }
-}
+
